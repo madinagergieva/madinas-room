@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta name="application-version" content="0.52">
+<!DOCTYPE html><html lang="ru"><head><meta name="application-version" content="0.55">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#68384c"><title>Madina’s Room · Мадина Гергиева</title><link rel="icon" href="data:,">
 <script>
@@ -6,18 +6,18 @@ if(location.hash!=='#portrait'){
  const mobile=Math.min(innerWidth,innerHeight)<555||matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<880;
  let q;try{q=localStorage.getItem('madina.render')}catch{}
  window.amberSlim=mobile&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&q!=='detail';
- const list=["assets/amber52/studio.bin","assets/amber52/light.bin","assets/amber52/movement.bin","assets/amber52/occlusion.bin","assets/amber52/actor.bin","assets/amber52/gesture.bin","assets/amber52/overview.bin","assets/amber52/portrait3d.bin"];
- if(window.amberSlim){list[4]='assets/amber52/rig.bin';list[6]='assets/amber52/posture.bin'}
+ const list=["assets/amber55/studio.bin","assets/amber55/light.bin","assets/amber55/movement.bin","assets/amber55/occlusion.bin","assets/amber55/actor.bin","assets/amber55/gesture.bin","assets/amber55/overview.bin","assets/amber55/portrait3d.bin"];
+ if(window.amberSlim){list[4]='assets/amber55/rig.bin';list[6]='assets/amber55/posture.bin'}
  window.amberAssets={list,weights:window.amberSlim?[970289,572584,310832,26740,1392516,10656,73354,429515]:null};
- const add=(name,as)=>{let p=document.createElement('link');p.rel='preload';p.as=as;p.href='assets/amber52/'+name;p.fetchPriority='high';document.head.append(p)};
+ const add=(name,as)=>{let p=document.createElement('link');p.rel='preload';p.as=as;p.href='assets/amber55/'+name;p.fetchPriority='high';document.head.append(p)};
  window.amberCover=matchMedia('(max-width: 555px)').matches?'phone-cover.webp':'cover.webp';add(window.amberCover,'image');add('studio.js','script');
  if(window.WebGL2RenderingContext&&window.DecompressionStream&&window.TransformStream&&!navigator.connection?.saveData){
   window.amberFetch=new Map(list.map(url=>[url,fetch(url).catch(()=>null)]));
  }
 }
-</script><style>@font-face{font-display:swap;font-family:Manrope;font-weight:400;src:url(assets/amber52/Manrope_400Regular.woff2)}
-@font-face{font-display:swap;font-family:Manrope;font-weight:700;src:url(assets/amber52/Manrope_700Bold.woff2)}
-@font-face{font-display:swap;font-family:Lora;src:url(assets/amber52/Lora_400Regular.woff2)}
+</script><style>@font-face{font-display:swap;font-family:Manrope;font-weight:400;src:url(assets/amber55/Manrope_400Regular.woff2)}
+@font-face{font-display:swap;font-family:Manrope;font-weight:700;src:url(assets/amber55/Manrope_700Bold.woff2)}
+@font-face{font-display:swap;font-family:Lora;src:url(assets/amber55/Lora_400Regular.woff2)}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffcf80;--mint:#89e1ce;--line:#fff1d622;--ink:#221c31;--cream:#fff2df}
 html,body{height:100%;margin:0;overscroll-behavior:none}
@@ -444,9 +444,381 @@ body:has(#vertical[open]) > :is(header,main,footer){visibility:hidden}
 #movieSetup select:focus-visible{outline:2px solid #ffe6b4;outline-offset:3px}
 @media(max-width:940px){#movieSetup{top:max(calc(env(safe-area-inset-top) + 52px),calc(clamp(17px,4.3vh,56px) + 52px));left:var(--edge);transform:none}#movieSetup select{font-size:12px;min-height:37px;padding:0 8px}}
 @media(max-height:495px){#movieSetup{top:9px;left:var(--edge)}#movieHead>div{visibility:hidden}#movieSetup select{min-height:36px;max-width:37vw}}
-</style></head>
+
+@font-face{font-display:swap;font-family:Caveat;font-weight:400;src:url("assets/amber55/Caveat_400Regular.ttf")}
+@font-face{font-display:swap;font-family:Caveat;font-weight:700;src:url("assets/amber55/Caveat_700Bold.ttf")}
+#amberBg,#amberHUD{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#amberBg{z-index:0}
+#amberHUD{z-index:12;transition:opacity .2s}
+body.inCard #amberHUD,body.showFilm #amberHUD,body:has(#vertical[open]) #amberHUD{visibility:hidden;opacity:0}
+body:not(.showFilm) :is(header,footer,#intro,#shortcuts,#greetings,#look,#invite,#hintPins),body:not(.inStudy) :is(#take,#line,#angles){display:none!important}
+body:not(.showFilm):not(.inCard) main{position:absolute;inset:var(--stageTop,0) auto auto var(--stageLeft,0);width:var(--stageWidth,100%);height:var(--stageHeight,100%);overflow:visible}
+body.inCard main{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.inCard #card{z-index:8;outline:1px solid #fff3da26}
+body.inCard #card,body #directory{background:linear-gradient(147deg,#512c3e,#2c1c30);border-color:#ffe8b836}
+body.twilight #card,body.twilight #directory{background:linear-gradient(147deg,#3b3051,#211d36)}
+body #directory .cardtop{background:#45283a}
+body.twilight #directory .cardtop{background:#382c4b}
+#amberActions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}
+#amberActions button{background:#fff1eb0b;border:1px solid #ffefce33;border-radius:20px;min-height:38px;gap:7px}
+#amberActions button:hover{background:#fff1eb22}
+#directory h1,#skies b,#card h2{font:700 33px/1.1 Caveat}
+#directory .columns button{white-space:normal;line-height:1.28}
+#viewport{min-height:0}
+#scene{border-radius:var(--stageRadius,0);filter:none}
+#flat.opening{width:100%;height:100%;top:0;left:0;transform:none;object-fit:contain}
+#loading{z-index:8;bottom:15%;pointer-events:none}
+#amberHUD[inert]{opacity:.66}
+body.showFilm #amberBg .plant,body.inCard #amberBg .plant{display:none}
+body.inStudy:not(.inCard) main{inset:130px 0 12px;width:auto;height:auto}
+body.inStudy.verticalLayout:not(.inCard) main{inset:164px 0 15px}
+body.inStudy #viewport{overflow:hidden}
+body.inStudy #line{max-width:95%}
+body.inStudy #angles button{min-height:34px}
+body.inStudy #take{min-height:34px}
+body[data-ready="2d"] #warning{position:fixed;z-index:17;top:auto;bottom:15%;width:min(86%,390px);left:50%;transform:translateX(-50%)}
+#mixMessage{bottom:15%}
+body.showFilm #scene{border-radius:0}
+@media (max-width:740px) and (orientation:landscape){
+ body.inCard main{flex-direction:row}
+ body.inCard #card{width:45vw;max-height:95dvh}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body.inStudy:not(.inCard) main{top:58px;bottom:2px}
+ body.inStudy #angles{top:2px;left:10px;transform:none}
+ body.inStudy #angles button{padding:0 6px}
+ body.inStudy #details{position:static;max-width:80px}
+}
+@media(max-width:360px){
+ #angles button{padding:0 5px}
+ #line{gap:2px}
+ #timecode{font-size:9px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #directory[open],#card:not([hidden]),#skies:not([hidden]),#mixer:not([hidden]){animation:unfold .21s ease-out}
+ @keyframes unfold{from{opacity:.42;translate:0 6px}to{opacity:1;translate:0 0}}
+}
+
+body.showFilm #amberBg,body.inCard #amberBg{visibility:hidden}
+/* Room-only mode does not resize the drawing buffer. */
+body:not(.showFilm):not(.inStudy):not(.inCard) main{
+ transform-origin:center;
+ transition:transform .61s cubic-bezier(.28,.01,.17,1)
+}
+body.quietRoom:not(.showFilm):not(.inStudy):not(.inCard) main{transform:translate(var(--frameDX),var(--frameDY)) scale(1.035)}
+body.quietRoom.verticalLayout:not(.showFilm):not(.inStudy):not(.inCard) main{transform:translate(var(--frameDX),var(--frameDY)) scale(1.015)}
+body.quietRoom :is(#tip,#markers,#threads,#warning,#mixMessage,#hintPins,#loading){display:none!important}
+body.quietRoom #amberHUD[inert]{opacity:1}
+body.quietRoom #amberHUD{pointer-events:none}
+#restoreRoom{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:61;background:none!important;min-height:0;padding:0;outline:none;border:none;border-radius:0;touch-action:manipulation;cursor:none;-webkit-tap-highlight-color:transparent}
+#quietHint{z-index:63;pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:max(28px,env(safe-area-inset-bottom));width:max-content;max-width:90vw;text-align:center;border-radius:30px;font:700 13px/1.45 Manrope;color:#ffefdb;background:#241625dc;padding:11px 20px;border:1px solid #fff3d032}
+@media(prefers-reduced-motion:no-preference){
+ #quietHint{animation:quietHint 2s both}
+ @keyframes quietHint{0%{opacity:0;translate:0 6px}16%,71%{opacity:1;translate:0 0}100%{opacity:0;translate:0 4px}}
+ #directory[open],#card:not([hidden]),#skies:not([hidden]),#mixer:not([hidden]){animation:panelIn .32s cubic-bezier(.19,.81,.19,1) backwards}
+ #skies:not([hidden]){transform-origin:75% 0}
+ #mixer:not([hidden]){transform-origin:90% 15%}
+ #directory[open]::backdrop{animation:veil .25s ease-out}
+ #directory[open] :is(#amberActions,.columns,#qualityBar){animation:groupIn .34s cubic-bezier(.22,.79,.18,1) .055s backwards}
+ #directory[open] .columns{animation-delay:.105s}
+ #skies [data-preset]{transition:background .22s,color .22s,scale .2s}
+ #skies [data-preset]:active{scale:.96}
+ #card:not([hidden]) h2{animation:groupIn .33s .065s backwards}
+ @keyframes panelIn{from{opacity:0;scale:.977;translate:0 11px}to{opacity:1;scale:1;translate:0 0}}
+ @keyframes groupIn{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes veil{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not(.showFilm):not(.inStudy):not(.inCard) main{transition:none!important}
+}
+
+/* Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */</style></head>
 <body>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="apricot" x2="0" y2="1"><stop stop-color="#f18664"/><stop offset="1" stop-color="#ffd79f"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#45427b"/><stop offset="1" stop-color="#8789c8"/></linearGradient>
+<clipPath id="oval"><ellipse cx="32" cy="21" rx="31" ry="20"/></clipPath>
+
 <path id="petal" d="M24 24C22 17 10 18 12 10C14 4 21 9 18 12M24 24C26 17 38 18 36 10C34 4 27 9 30 12M24 24V4M22 6L24 2L26 6"/>
 <symbol id="logo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#petal"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/></g></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 19h2M10.5 8v6l4.4-3z"/></symbol>
@@ -460,9 +832,12 @@ body:has(#vertical[open]) > :is(header,main,footer){visibility:hidden}
 <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m-6 0 6-6"/></symbol>
 <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
 <symbol id="ahead" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="hold" viewBox="0 0 24 24"><path stroke-width="4" d="M7.5 5v14m9-14v14"/></symbol><symbol id="movie" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol><symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 2 8M4 4v6h6"/></symbol></defs></svg>
+<div id="amberBg" aria-hidden="true"></div>
+<div id="amberHUD" inert></div>
+<button id="restoreRoom" hidden></button><div id="quietHint" role="status" aria-live="polite" hidden></div>
 <header><button id="brand"><svg><use href="#logo"/></svg><span><b id="name">Мадина Гергиева</b><small>3D Animator · Lead Animator</small></span></button>
 <nav><button id="reel" class="gold"></button><div id="listen"><button id="sound" aria-pressed="false"></button><button id="mixButton" aria-controls="mixer" aria-expanded="false"><svg><use href="#sliders"/></svg></button></div><button id="lang">EN</button><button id="menu"></button></nav></header>
-<main><section id="invite" hidden aria-labelledby="helloTitle"><div class="spark" aria-hidden="true"><svg><use href="#sun"/></svg></div><h1 id="helloTitle"></h1><p id="helloBody"></p><div class="inviteNav"><button class="gold" id="begin"></button><button id="skip"></button></div></section><section id="intro"></section><div id="viewport"><canvas id="scene"></canvas><img id="flat" fetchpriority="high" class="opening" data-src="assets/amber52/cover.webp" alt="Madina’s Room"><div id="greetings" class="cut" hidden><button id="idle"></button><button id="meet"></button><button id="guitar"></button><button id="watch"></button></div><button id="look" aria-controls="skies" aria-expanded="false" hidden></button><button id="take" class="gold" hidden></button><div id="angles" class="cut" role="group" hidden><button data-lens="0"></button><button data-lens="3"></button><button data-lens="4"></button><button data-lens="1"></button><button data-lens="2"></button><select id="details"></select></div><div id="line" class="cut" hidden><select id="cue"></select><button id="prevF">‹</button><input id="scrub" type="range" min="1" max="1440" step="1" value="1"><output id="timecode" for="scrub">0001 / 1440</output><button id="nextF">›</button></div><svg id="threads"></svg><div id="markers"></div><div id="hintPins" hidden></div><div role="tooltip" id="tip" hidden></div><div id="loading" role="status">Открываю мастерскую…</div></div>
+<main><section id="invite" hidden aria-labelledby="helloTitle"><div class="spark" aria-hidden="true"><svg><use href="#sun"/></svg></div><h1 id="helloTitle"></h1><p id="helloBody"></p><div class="inviteNav"><button class="gold" id="begin"></button><button id="skip"></button></div></section><section id="intro"></section><div id="viewport"><canvas id="scene"></canvas><img id="flat" fetchpriority="high" class="opening" data-src="assets/amber55/cover.webp" alt="Madina’s Room"><div id="greetings" class="cut" hidden><button id="idle"></button><button id="meet"></button><button id="guitar"></button><button id="watch"></button></div><button id="look" aria-controls="skies" aria-expanded="false" hidden></button><button id="take" class="gold" hidden></button><div id="angles" class="cut" role="group" hidden><button data-lens="0"></button><button data-lens="3"></button><button data-lens="4"></button><button data-lens="1"></button><button data-lens="2"></button><select id="details"></select></div><div id="line" class="cut" hidden><select id="cue"></select><button id="prevF">‹</button><input id="scrub" type="range" min="1" max="1440" step="1" value="1"><output id="timecode" for="scrub">0001 / 1440</output><button id="nextF">›</button></div><svg id="threads"></svg><div id="markers"></div><div id="hintPins" hidden></div><div role="tooltip" id="tip" hidden></div><div id="loading" role="status">Открываю мастерскую…</div></div>
 <nav id="shortcuts"></nav><aside id="card" hidden tabindex="-1"></aside></main>
 <footer><div id="mode" class="bar"><button id="portfolio"></button><button id="atmosphere"></button></div><div class="bar" id="views"></div><div class="bar" id="tools"><button id="sky" hidden></button><button id="minus">−</button><button id="fit"><svg><use href="#home"/></svg></button><button id="plus">+</button></div></footer>
 <section id="cinema" tabindex="-1" hidden role="dialog" aria-modal="true">
@@ -492,12 +867,13 @@ body:has(#vertical[open]) > :is(header,main,footer){visibility:hidden}
   <div id="verticalFail" role="status" hidden><p id="verticalMessage"></p><button class="gold" id="verticalRetry"></button></div>
  </div>
 </dialog>
-<script id="motion48" type="application/octet-stream">assets/amber52/motion.bin</script>
-<script id="precision47" type="application/octet-stream">assets/amber52/detail.bin</script>
-<script id="verticalSrc" type="application/octet-stream" data-src="assets/amber52/portrait.mp4" data-poster="assets/amber52/portrait.webp" data-bytes="7746882"></script>
+<script id="amberArt" type="application/json">{"desk-night.webp":"assets/amber55/desk-night.webp","desk-sun.webp":"assets/amber55/desk-sun.webp","guitar-night.webp":"assets/amber55/guitar-night.webp","guitar-sun.webp":"assets/amber55/guitar-sun.webp","portrait-night.webp":"assets/amber55/portrait-night.webp","portrait-sun.webp":"assets/amber55/portrait-sun.webp","room-night.webp":"assets/amber55/room-night.webp","room-sun.webp":"assets/amber55/room-sun.webp","window-night.webp":"assets/amber55/window-night.webp","window-sun.webp":"assets/amber55/window-sun.webp"}</script>
+<script id="motion48" type="application/octet-stream">assets/amber55/motion.bin</script>
+<script id="precision47" type="application/octet-stream">assets/amber55/detail.bin</script>
+<script id="verticalSrc" type="application/octet-stream" data-src="assets/amber55/portrait.mp4" data-poster="assets/amber55/portrait.webp" data-bytes="7746882"></script>
 <script id="samples" type="application/octet-stream"></script>
 <section id="skies" hidden></section><dialog id="directory"></dialog><div id="warning" hidden></div>
-<script id="data" data-weights="970289,572584,310832,26740,2234006,10656,160142,429515" type="application/octet-stream">assets/amber52/studio.bin|assets/amber52/light.bin|assets/amber52/movement.bin|assets/amber52/occlusion.bin|assets/amber52/actor.bin|assets/amber52/gesture.bin|assets/amber52/overview.bin|assets/amber52/portrait3d.bin</script>
-<script>(()=>{function A({t,icon:r,enter:p,leave:T,audible:P}){let o=i=>document.getElementById(i),m=o("verticalPoster"),d=o("verticalSrc"),a=o("vertical"),e=o("verticalPlayer"),f=o("backToRoom"),b=o("verticalFail"),s=o("verticalPlay"),v=o("verticalRetry"),h=null,c=!1,y=0,U=()=>t("\u0412\u0438\u0434\u0435\u043E \u0434\u043B\u044F \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430","Portrait film"),w=(Number(d.dataset.bytes)/1e6).toFixed(1),E=()=>t("\u0414\u0432\u0430 \u0440\u0430\u043A\u0443\u0440\u0441\u0430","Two angles");function I(){if(d.dataset.src)return d.dataset.src;if(h)return h;let i=d.textContent,n=[];for(let u=0;u<i.length;u+=65536){let M=i.slice(u,u+65536);n.push(Uint8Array.fromBase64?Uint8Array.fromBase64(M):Uint8Array.from(atob(M),R=>R.charCodeAt(0)))}return h=URL.createObjectURL(new Blob(n,{type:"video/mp4"})),d.textContent="",h}function g(){a.open&&(b.hidden=!1,s.hidden=!0,e.hidden=!0)}function x(){let i=++y;s.hidden=!0,m.hidden=!0,b.hidden=!0,e.hidden=!1;try{e.src=I(),e.play().catch(n=>{if(!(!a.open||y!==i)){if(n.name==="NotAllowedError"){e.controls=!0;return}n.name!=="AbortError"&&g()}})}catch{g()}}function k(i){if(a.open)return;c=i;let n=c||P();p(c),f.innerHTML=r("cross")+t("\u0412 \u043C\u0430\u0441\u0442\u0435\u0440\u0441\u043A\u0443\u044E","Open studio"),o("verticalTitle").textContent=E(),o("verticalMessage").textContent=t("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u043C.","The film could not be loaded."),v.textContent=t("\u041F\u043E\u043F\u0440\u043E\u0431\u043E\u0432\u0430\u0442\u044C \u0435\u0449\u0451 \u0440\u0430\u0437","Try again"),e.setAttribute("aria-label",E()),e.muted=!n,s.innerHTML=r("play")+t("\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u043E \u0437\u0432\u0443\u043A\u043E\u043C","Play with sound"),m.hidden=!c,c&&(m.src=d.dataset.poster),b.hidden=!0,s.hidden=!c,e.hidden=c,a.showModal(),c?s.focus():x()}e.onerror=g,v.onclick=s.onclick=x,f.onclick=()=>a.close();let C=()=>{y++,m.hidden=!0,e.pause(),e.removeAttribute("src"),e.load(),T(c)};a.addEventListener("close",C);let L=()=>{document.hidden&&a.open&&e.pause()};return document.addEventListener("visibilitychange",L),{dispose(){document.removeEventListener("visibilitychange",L),a.removeEventListener("close",C),e.onerror=v.onclick=s.onclick=f.onclick=null},get open(){return a.open},route:()=>k(!0),button(i){let n=document.createElement("button");return n.id="playVertical",n.innerHTML=r("phone")+"<span>"+U()+"</span><small>"+t("40 \u0441 \xB7 "+w.replace(".",",")+" \u041C\u0411","40 s \xB7 "+w+" MB")+"</small>",n.onclick=u=>{u.stopPropagation(),i.close(),k(!1)},n}}}var l=document.getElementById("flat");function B(){let t=window.amberCover||(matchMedia("(max-width: 555px)").matches?"phone-cover.webp":"cover.webp");l.src=l.dataset.src.replace("cover.webp",t),t!=="cover.webp"&&(l.onerror=()=>{l.onerror=null,l.src=l.dataset.src}),delete window.amberCover,l.fetchPriority="high";let r=document.createElement("script");r.src="assets/amber52/studio.js",r.onerror=()=>{document.getElementById("loading").hidden=!0;let p=document.getElementById("warning");p.hidden=!1,p.textContent="\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C 3D. \u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443."},document.body.append(r)}if(location.hash==="#portrait"){let t=A({t:r=>r,icon:r=>'<svg aria-hidden="true"><use href="#'+r+'"/></svg>',audible:()=>!0,enter:()=>{},leave:()=>{t.dispose();try{history.replaceState(null,"",location.pathname+location.search)}catch{}B()}});t.route()}else B();})();
+<script id="data" data-weights="970289,572584,310832,26740,2234006,10656,160142,429515" type="application/octet-stream">assets/amber55/studio.bin|assets/amber55/light.bin|assets/amber55/movement.bin|assets/amber55/occlusion.bin|assets/amber55/actor.bin|assets/amber55/gesture.bin|assets/amber55/overview.bin|assets/amber55/portrait3d.bin</script>
+<script>(()=>{function A({t,icon:r,enter:p,leave:T,audible:P}){let o=i=>document.getElementById(i),m=o("verticalPoster"),d=o("verticalSrc"),a=o("vertical"),e=o("verticalPlayer"),f=o("backToRoom"),b=o("verticalFail"),s=o("verticalPlay"),v=o("verticalRetry"),h=null,c=!1,y=0,U=()=>t("\u0412\u0438\u0434\u0435\u043E \u0434\u043B\u044F \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430","Portrait film"),w=(Number(d.dataset.bytes)/1e6).toFixed(1),E=()=>t("\u0414\u0432\u0430 \u0440\u0430\u043A\u0443\u0440\u0441\u0430","Two angles");function I(){if(d.dataset.src)return d.dataset.src;if(h)return h;let i=d.textContent,n=[];for(let u=0;u<i.length;u+=65536){let M=i.slice(u,u+65536);n.push(Uint8Array.fromBase64?Uint8Array.fromBase64(M):Uint8Array.from(atob(M),R=>R.charCodeAt(0)))}return h=URL.createObjectURL(new Blob(n,{type:"video/mp4"})),d.textContent="",h}function g(){a.open&&(b.hidden=!1,s.hidden=!0,e.hidden=!0)}function x(){let i=++y;s.hidden=!0,m.hidden=!0,b.hidden=!0,e.hidden=!1;try{e.src=I(),e.play().catch(n=>{if(!(!a.open||y!==i)){if(n.name==="NotAllowedError"){e.controls=!0;return}n.name!=="AbortError"&&g()}})}catch{g()}}function k(i){if(a.open)return;c=i;let n=c||P();p(c),f.innerHTML=r("cross")+t("\u0412 \u043C\u0430\u0441\u0442\u0435\u0440\u0441\u043A\u0443\u044E","Open studio"),o("verticalTitle").textContent=E(),o("verticalMessage").textContent=t("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u043C.","The film could not be loaded."),v.textContent=t("\u041F\u043E\u043F\u0440\u043E\u0431\u043E\u0432\u0430\u0442\u044C \u0435\u0449\u0451 \u0440\u0430\u0437","Try again"),e.setAttribute("aria-label",E()),e.muted=!n,s.innerHTML=r("play")+t("\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u043E \u0437\u0432\u0443\u043A\u043E\u043C","Play with sound"),m.hidden=!c,c&&(m.src=d.dataset.poster),b.hidden=!0,s.hidden=!c,e.hidden=c,a.showModal(),c?s.focus():x()}e.onerror=g,v.onclick=s.onclick=x,f.onclick=()=>a.close();let C=()=>{y++,m.hidden=!0,e.pause(),e.removeAttribute("src"),e.load(),T(c)};a.addEventListener("close",C);let L=()=>{document.hidden&&a.open&&e.pause()};return document.addEventListener("visibilitychange",L),{dispose(){document.removeEventListener("visibilitychange",L),a.removeEventListener("close",C),e.onerror=v.onclick=s.onclick=f.onclick=null},get open(){return a.open},route:()=>k(!0),button(i){let n=document.createElement("button");return n.id="playVertical",n.innerHTML=r("phone")+"<span>"+U()+"</span><small>"+t("40 \u0441 \xB7 "+w.replace(".",",")+" \u041C\u0411","40 s \xB7 "+w+" MB")+"</small>",n.onclick=u=>{u.stopPropagation(),i.close(),k(!1)},n}}}var l=document.getElementById("flat");function B(){let t=window.amberCover||(matchMedia("(max-width: 555px)").matches?"phone-cover.webp":"cover.webp");l.src=l.dataset.src.replace("cover.webp",t),t!=="cover.webp"&&(l.onerror=()=>{l.onerror=null,l.src=l.dataset.src}),delete window.amberCover,l.fetchPriority="high";let r=document.createElement("script");r.src="assets/amber55/studio.js",r.onerror=()=>{document.getElementById("loading").hidden=!0;let p=document.getElementById("warning");p.hidden=!1,p.textContent="\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C 3D. \u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443."},document.body.append(r)}if(location.hash==="#portrait"){let t=A({t:r=>r,icon:r=>'<svg aria-hidden="true"><use href="#'+r+'"/></svg>',audible:()=>!0,enter:()=>{},leave:()=>{t.dispose();try{history.replaceState(null,"",location.pathname+location.search)}catch{}B()}});t.route()}else B();})();
 </script>
 </body></html>
